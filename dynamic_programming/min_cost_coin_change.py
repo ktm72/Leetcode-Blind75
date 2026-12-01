@@ -3,6 +3,7 @@ def coinChange(coins, amount):
     dp = [INF] * (amount + 1)
     dp[0] = 0
 # To make amount a, think about the last coin you used
+# If it was coin c, then the rest of the coins must make a - c
     for a in range(1, amount + 1):
         for c in coins:
             if c <= a:
