@@ -12,7 +12,7 @@ def longestCommonSubsequence(self, text1: str, text2: str) -> int:
                 # i-1, j-1 -> prev diagonal means move up and left
                 dp[i][j] = dp[i - 1][j - 1] + 1
             else:
-                # compare the max of the previous row and the previous column
+                # compare the max of the previous row(cell above) and the previous column(cell left)
                 dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
 
     return dp[m][n]
